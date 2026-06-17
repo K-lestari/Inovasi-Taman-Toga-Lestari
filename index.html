@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Taman Toga Lestari — RT 13 RW 06 Manyaran, Semarang</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --slate-950: #020617;
+    --navy: #0f172a;
+    --emerald-vivid: #10b981;
+    --emerald-dim: #064e3b;
+    --amber-accent: #f59e0b;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    margin: 0;
+  }
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+  /* HERO */
+  .hero-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #065f46 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .badge-loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.35);
+    color: #6ee7b7;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    backdrop-filter: blur(4px);
+  }
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .hero-title span { color: #34d399; }
+
+  /* STAT CARDS */
+  .stat-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #059669);
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+  }
+  .stat-num span { color: #10b981; }
+
+  /* COMPARISON TABLE */
+  .table-section { background: #fff; }
+  .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .compare-table thead th { padding: 14px 20px; text-align: left; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .compare-table thead th:first-child { color: #94a3b8; background: #f8fafc; border-radius: 10px 0 0 0; }
+  .compare-table thead th:nth-child(2) { color: #64748b; background: #f1f5f9; }
+  .compare-table thead th:last-child { color: #fff; background: #0f172a; border-radius: 0 10px 0 0; }
+  .compare-table tbody tr { border-bottom: 1px solid #f1f5f9; }
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+  .compare-table tbody td { padding: 16px 20px; vertical-align: top; font-size: 0.92rem; line-height: 1.5; }
+  .compare-table tbody td:first-child { color: #64748b; font-weight: 500; background: #f8fafc; border-left: 3px solid #e2e8f0; }
+  .compare-table tbody td:nth-child(2) { color: #94a3b8; background: #fefefe; }
+  .compare-table tbody td:last-child { color: #0f172a; background: #f0fdf4; border-left: 2px solid #10b981; font-weight: 500; }
+  .compare-table tbody tr:last-child td:first-child { border-radius: 0 0 0 10px; }
+  .compare-table tbody tr:last-child td:last-child { border-radius: 0 0 10px 0; }
+
+  /* ACCORDION */
+  .accordion-item { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+  .accordion-trigger {
+    width: 100%; background: #fff; border: none;
+    padding: 20px 24px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600;
+    color: #0f172a; transition: background 0.15s;
+  }
+  .accordion-trigger:hover { background: #f8fafc; }
+  .accordion-trigger .icon-wrap {
+    width: 36px; height: 36px; border-radius: 8px; background: #ecfdf5;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 14px;
+  }
+  .accordion-trigger .chevron {
+    transition: transform 0.25s; flex-shrink: 0; color: #94a3b8;
+  }
+  .accordion-trigger.open .chevron { transform: rotate(180deg); }
+  .accordion-body {
+    display: none; padding: 0 24px 22px 74px;
+    background: #fff; font-size: 0.92rem; line-height: 1.75; color: #475569;
+  }
+  .accordion-body.open { display: block; }
+  .accordion-body .ref {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f0fdf4; border: 1px solid #bbf7d0;
+    color: #065f46; font-size: 0.78rem; font-weight: 500;
+    padding: 4px 10px; border-radius: 6px; margin: 4px 4px 0 0;
+  }
+
+  /* ROADMAP */
+  .roadmap-bg {
+    background: linear-gradient(135deg, #78350f 0%, #92400e 50%, #b45309 100%);
+  }
+  .roadmap-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* FLOATING INSTAGRAM */
+  .ig-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    text-decoration: none;
+    animation: ig-bounce 2.4s ease-in-out infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ig-float:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: none; }
+  @keyframes ig-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* SECTION LABEL */
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #10b981; margin-bottom: 12px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 24px; height: 2px; background: #10b981; border-radius: 2px;
+  }
+
+  /* CTA button */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #10b981; color: #fff;
+    padding: 14px 28px; border-radius: 10px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #059669; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85);
+    padding: 14px 28px; border-radius: 10px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: #10b981; background: rgba(16,185,129,0.1); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 640px) {
+    .stat-num { font-size: 2.2rem; }
+    .accordion-body { padding-left: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING INSTAGRAM BUTTON -->
+<a href="https://www.instagram.com/kampunglestari.manyaran?igsh=cThwZW43ZWpyNWkw"
+   target="_blank" rel="noopener noreferrer" class="ig-float" title="Instagram @kampunglestari.manyaran">
+  <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+    <rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/>
+    <circle cx="12" cy="12" r="5" stroke="white" stroke-width="2"/>
+    <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+  </svg>
+</a>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════════════════════ -->
+<section class="hero-bg min-h-screen flex flex-col justify-center relative py-20 px-6">
+  <div class="hero-glow"></div>
+  <div class="max-w-5xl mx-auto w-full relative z-10">
+
+    <!-- Location Badge -->
+    <div class="mb-8">
+      <span class="badge-loc">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="currentColor" stroke="none"/></svg>
+        RT 13 RW 06 Kelurahan Manyaran, Kota Semarang
+      </span>
+    </div>
+
+    <!-- Category Tag -->
+    <p class="text-xs font-semibold tracking-widest uppercase text-emerald-400 mb-4 flex items-center gap-2">
+      <span class="w-5 h-px bg-emerald-400 inline-block"></span>
+      Inovasi Teknologi Tepat Guna &amp; Ketahanan Pangan — Kota Semarang
+    </p>
+
+    <!-- Main Title -->
+    <h1 class="hero-title text-white text-5xl md:text-7xl mb-6">
+      TAMAN<br/><span>TOGA LESTARI</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-slate-300 text-lg md:text-xl max-w-2xl leading-relaxed mb-10">
+      Sistem pengairan semi-otomatis berbasis micro-spraying kinetik untuk mendukung
+      <strong class="text-white">ketahanan pangan urban</strong> dan pelestarian tanaman obat keluarga
+      di lingkungan permukiman padat Kota Semarang.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-wrap gap-4">
+      <a href="#matriks" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 6h18M3 14h12M3 18h8"/></svg>
+        Lihat Matriks Efisiensi
+      </a>
+      <a href="#teknis" class="btn-outline">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15m-1.8-1.5a2.25 2.25 0 01-1.591.659l-1.409.469"/></svg>
+        Parameter Teknis
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="mt-20 flex items-center gap-3 text-slate-500 text-sm">
+      <div class="w-px h-10 bg-gradient-to-b from-transparent to-slate-500"></div>
+      Gulir ke bawah untuk melihat data lengkap
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STATS SECTION
+═══════════════════════════════════════════════════════════ -->
+<section class="py-20 px-6 bg-slate-50">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <p class="section-eyebrow mx-auto justify-center">Ringkasan Dampak</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mt-2">Angka di Balik Inovasi</h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto text-sm">Data terukur yang membuktikan efektivitas sistem irigasi semi-otomatis Taman Toga Lestari dalam siklus operasional harian.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <!-- Card 1 -->
+      <div class="stat-card reveal">
+        <div class="mb-3">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" class="text-emerald-500">
+            <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2C9 7 5 10 5 14a7 7 0 0014 0c0-4-4-7-7-12z"/>
+          </svg>
+        </div>
+        <div class="stat-num">254<span>+</span></div>
+        <div class="text-slate-800 font-semibold text-sm mt-2 mb-1">Tanaman Aktif</div>
+        <div class="text-slate-400 text-xs leading-snug">Varietas TOGA &amp; vegetasi pangan urban yang terpelihara</div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="stat-card reveal" style="--delay:0.1s">
+        <div class="mb-3">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" class="text-emerald-500">
+            <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.78 0-2.678-2.153-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+          </svg>
+        </div>
+        <div class="stat-num"><span>−</span>40<span>%</span></div>
+        <div class="text-slate-800 font-semibold text-sm mt-2 mb-1">Hemat Air</div>
+        <div class="text-slate-400 text-xs leading-snug">Reduksi pemborosan air vs. penyiraman konvensional</div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="stat-card reveal" style="--delay:0.2s">
+        <div class="mb-3">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" class="text-emerald-500">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+            <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 3"/>
+          </svg>
+        </div>
+        <div class="stat-num">90<span>%</span></div>
+        <div class="text-slate-800 font-semibold text-sm mt-2 mb-1">Efisiensi Waktu</div>
+        <div class="text-slate-400 text-xs leading-snug">Pemangkasan waktu perawatan kader harian</div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="stat-card reveal" style="--delay:0.3s">
+        <div class="mb-3">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" class="text-emerald-500">
+            <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <div class="stat-num">2<span>×</span></div>
+        <div class="text-slate-800 font-semibold text-sm mt-2 mb-1">Sesi / Hari</div>
+        <div class="text-slate-400 text-xs leading-snug">Penyiraman terjadwal pukul 07.00 &amp; 16.00 WIB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     COMPARISON MATRIX
+═══════════════════════════════════════════════════════════ -->
+<section id="matriks" class="py-20 px-6 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="mb-12 reveal">
+      <p class="section-eyebrow">Matriks Inovasi</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mt-2">Komparasi Parameter Sistem</h2>
+      <p class="text-slate-500 mt-3 max-w-2xl text-sm">Perbedaan sistemik antara metode konvensional yang selama ini digunakan dan sistem inovasi Taman Toga Lestari yang aktif berjalan saat ini.</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>⚠ Metode Lama</th>
+            <th>✦ Sistem Inovasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="flex items-center gap-2">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" class="text-slate-400 shrink-0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547"/></svg>
+                Kontrol Volume Air
+              </div>
+            </td>
+            <td>Manual – subjektif berdasarkan perkiraan warga. Tidak ada standar volume yang terukur.</td>
+            <td>Semi-Otomatis: aktivasi &amp; terminasi pompa secara manual dengan jalur distribusi pipa konstan <strong>7–12 menit</strong> per sesi.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="flex items-center gap-2">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" class="text-slate-400 shrink-0"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 3"/></svg>
+                Konsistensi Jadwal
+              </div>
+            </td>
+            <td>Tergantung ketersediaan waktu luang kader. Rentan terlewat atau terlambat.</td>
+            <td>Penjadwalan siklikal teratur setiap <strong>pukul 07.00 &amp; 16.00 WIB</strong> — konsisten setiap hari.</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="flex items-center gap-2">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" class="text-slate-400 shrink-0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2C9 7 5 10 5 14a7 7 0 0014 0c0-4-4-7-7-12z"/></svg>
+                Mekanika Penyiraman
+              </div>
+            </td>
+            <td>Guyuran selang atau ember – tekanan air tidak stabil, berisiko merusak topsoil dan tunas muda.</td>
+            <td><strong>Kabut halus (micro-spraying kinetik)</strong> – distribusi merata, proteksi topsoil dan tunas tetap optimal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     TECHNICAL PARAMETERS — ACCORDION
+═══════════════════════════════════════════════════════════ -->
+<section id="teknis" class="py-20 px-6 bg-slate-50">
+  <div class="max-w-5xl mx-auto">
+    <div class="mb-12 reveal">
+      <p class="section-eyebrow">Detail Teknis</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-slate-900 mt-2">Parameter Ilmiah Sistem</h2>
+      <p class="text-slate-500 mt-3 max-w-2xl text-sm">Landasan teknis dan akademis yang menjadi fondasi desain sistem irigasi Taman Toga Lestari.</p>
+    </div>
+
+    <!-- ACCORDION ITEM 1 -->
+    <div class="accordion-item reveal">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <div class="flex items-center">
+          <div class="icon-wrap">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" class="text-emerald-600"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 3"/></svg>
+          </div>
+          <span>Durasi Optimal: Titik Tengah 7–12 Menit Per Sesi</span>
+        </div>
+        <svg class="chevron w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="accordion-body">
+        <p class="mb-4">
+          Durasi penyiraman 7 hingga 12 menit per sesi dirumuskan berdasarkan <strong>analisis kapasitas lapang (field capacity)</strong> —
+          titik jenuh optimal tanah di mana air yang diberikan tidak berlebih (runoff) namun cukup untuk diserap akar secara efisien.
+          Dengan sistem micro-spraying bertekanan rendah-sedang, distribusi merata dapat dicapai dalam rentang waktu tersebut
+          tanpa mengorbankan integritas struktur tanah permukaan (topsoil).
+        </p>
+        <p class="mb-4">
+          Pendekatan ini juga mempertimbangkan laju evapotranspirasi harian pada kawasan urban sub-tropis seperti Semarang,
+          di mana keseimbangan antara frekuensi dan volume penyiraman menjadi kunci vitalitas tanaman TOGA.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="ref">📄 Pratama &amp; Handoyo (2022) — Jurnal Otomasi ITB</span>
+          <span class="ref">📄 Siregar &amp; Budiman (2023) — Jurnal Teknik Elektro Polibatam</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCORDION ITEM 2 -->
+    <div class="accordion-item reveal">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <div class="flex items-center">
+          <div class="icon-wrap">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" class="text-emerald-600"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <span>Penjadwalan Siklikal &amp; Sinkronisasi Kronologis</span>
+        </div>
+        <svg class="chevron w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="accordion-body">
+        <p class="mb-4">
+          Sistem semi-otomatis saat ini beroperasi dalam dua sesi harian: <strong>07.00 WIB</strong> (pagi, sebelum suhu naik)
+          dan <strong>16.00 WIB</strong> (sore, setelah intensitas matahari menurun). Waktu ini dipilih untuk meminimalkan
+          evaporasi segera pasca-penyiraman dan memaksimalkan absorpsi oleh lapisan rhizosfer tanaman.
+        </p>
+        <p class="mb-4">
+          Aktivasi dan terminasi pompa masih dilakukan secara manual oleh kader pada tahap fase semi-otomatis ini.
+          Namun, <strong>Seksi Kepemudaan RT 13</strong> telah menyusun cetak biru teknis untuk pemasangan
+          komponen <em>digital timer switch</em> yang akan mengotomasi penuh jadwal pompa — menjadikannya
+          sistem full-automatic tanpa intervensi manusia.
+        </p>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4 text-amber-800 text-sm">
+          <strong>📌 Rencana Jangka Pendek:</strong> Pemasangan timer switch digital untuk full-otomasi siklus
+          penyiraman sedang dalam tahap finalisasi teknis oleh tim kepemudaan.
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="ref">📄 Wijaya &amp; Lestari (2021) — Jurnal Teknologi Pertanian</span>
+          <span class="ref">📄 Kumar &amp; Rao (2024) — Smart Agriculture Systems</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCORDION ITEM 3 -->
+    <div class="accordion-item reveal">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <div class="flex items-center">
+          <div class="icon-wrap">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" class="text-emerald-600"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2C9 7 5 10 5 14a7 7 0 0014 0c0-4-4-7-7-12z"/></svg>
+          </div>
+          <span>Regulasi Dinamika Fluida &amp; Proteksi Fisik Vegetasi</span>
+        </div>
+        <svg class="chevron w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="accordion-body">
+        <p class="mb-4">
+          Sistem menggunakan <strong>tekanan konstan rendah-sedang</strong> yang memecah aliran air menjadi partikel kabut halus
+          melalui nozzle micro-spray. Pendekatan dinamika fluida ini menghasilkan distribusi yang merata di seluruh
+          permukaan kanopi tanaman TOGA, mencegah erosi mikro pada lapisan topsoil yang kaya mikroba,
+          dan melindungi tunas-tunas muda dari tekanan mekanik air bervolume besar.
+        </p>
+        <p class="mb-4">
+          Kabut halus juga meningkatkan kelembapan udara di sekitar tanaman (microclimate humidity),
+          yang terbukti berkorelasi positif dengan laju pertumbuhan tanaman herbal di lingkungan urban tropis.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="ref">📄 Setiawan (2022) — Jurnal Irigasi &amp; Teknologi Air Indonesia</span>
+          <span class="ref">📄 Garcia &amp; Smith (2023) — MDPI Sensors (Precision Agriculture)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FUTURE ROADMAP — IoT
+═══════════════════════════════════════════════════════════ -->
+<section id="roadmap" class="py-20 px-6 roadmap-bg">
+  <div class="max-w-5xl mx-auto">
+    <div class="mb-10 reveal">
+      <p class="text-amber-200 text-xs font-bold tracking-widest uppercase mb-3 flex items-center gap-2">
+        <span class="w-6 h-px bg-amber-300 inline-block"></span>
+        Visi Teknologi
+      </p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-white mt-2">
+        Transisi Menuju Ekosistem<br/>
+        <span class="text-amber-300">Internet of Things (IoT)</span>
+      </h2>
+      <p class="text-amber-100/80 mt-4 max-w-2xl text-sm leading-relaxed">
+        Seksi Kepemudaan RT 13 RW 06 Manyaran telah merancang peta jalan strategis untuk mentransformasi
+        Taman Toga Lestari menjadi kebun urban berbasis data real-time yang terhubung ke cloud.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8 reveal">
+      <div class="roadmap-card">
+        <div class="text-2xl mb-3">🌱</div>
+        <h3 class="text-white font-display font-semibold text-base mb-2">Sensor Soil Moisture</h3>
+        <p class="text-amber-100/75 text-sm leading-relaxed">
+          Sensor nirkabel kelembapan tanah terdistribusi di seluruh klaster untuk memantau
+          kadar air tanah secara real-time dan memicu penyiraman adaptif.
+        </p>
+      </div>
+      <div class="roadmap-card">
+        <div class="text-2xl mb-3">🌡️</div>
+        <h3 class="text-white font-display font-semibold text-base mb-2">Ambient Temperature Monitor</h3>
+        <p class="text-amber-100/75 text-sm leading-relaxed">
+          Pemantauan suhu lingkungan sekitar kebun sebagai variabel penentu jadwal
+          penyiraman adaptif berbasis kondisi atmosfer aktual.
+        </p>
+      </div>
+      <div class="roadmap-card">
+        <div class="text-2xl mb-3">📊</div>
+        <h3 class="text-white font-display font-semibold text-base mb-2">Cloud / Mobile Dashboard</h3>
+        <p class="text-amber-100/75 text-sm leading-relaxed">
+          Data kebun dipantau secara sistematik dan historis via dashboard mobile,
+          memungkinkan analisis tren dan intervensi dini.
+        </p>
+      </div>
+    </div>
+
+    <!-- Status Notice -->
+    <div class="bg-white/10 border border-white/20 rounded-xl p-5 reveal">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-lg bg-amber-400/20 flex items-center justify-center shrink-0 mt-0.5">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" class="text-amber-300"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-1">Status Cetak Biru: Matang — Realisasi Sedang Berjalan</h4>
+          <p class="text-amber-100/70 text-sm leading-relaxed">
+            Blueprint teknis IoT telah selesai disusun oleh tim kepemudaan. Realisasi fisik saat ini
+            sedang terkendala <strong class="text-amber-200">waktu pengerjaan swadaya</strong> dan
+            <strong class="text-amber-200">ketersediaan anggaran komponen</strong>. Dukungan dari berbagai pihak
+            sangat terbuka untuk mempercepat transformasi digital kebun komunitas ini.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer class="bg-slate-900 py-10 px-6">
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div>
+      <div class="font-display font-bold text-white text-lg">TAMAN TOGA LESTARI</div>
+      <div class="text-slate-500 text-xs mt-1">RT 13 RW 06 Kelurahan Manyaran, Kecamatan Semarang Barat, Kota Semarang</div>
+    </div>
+    <div class="text-center md:text-right">
+      <a href="https://www.instagram.com/kampunglestari.manyaran?igsh=cThwZW43ZWpyNWkw"
+         target="_blank" rel="noopener noreferrer"
+         class="text-slate-400 hover:text-emerald-400 transition-colors text-sm flex items-center gap-2 justify-center md:justify-end mb-2">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        @kampunglestari.manyaran
+      </a>
+      <div class="text-slate-600 text-xs">
+        © 2026 Komunitas Swadaya Kampung Lestari. Hak Cipta Dilindungi.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Accordion Toggle
+  function toggleAccordion(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.accordion-trigger').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      btn.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
